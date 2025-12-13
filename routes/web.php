@@ -72,5 +72,5 @@ Route::get('/diklat/{id_diklat}/hapus', [DiklatController::class, 'Uhapus']);
 
 //Laporan
 Route::get('/laporan', [LaporanController::class, 'operator']);
-Route::post('/laporan/bulan{bulan}', [LaporanController::class, 'store']);
+Route::post('/laporan/cetak', [LaporanController::class, 'Ucetak']);
 });

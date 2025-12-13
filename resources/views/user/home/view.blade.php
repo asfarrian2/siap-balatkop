@@ -47,9 +47,9 @@
 												<tr>
 													<td style="text-align:center;">{{ $loop->iteration }}</td>
                                                     @if ($d->id_seksi == 'S-01')
-                                                    <td><img src="/dist/img/koperasi.png" class="img-responsive center-block" style="height: 30px; width: auto;"></td>
+                                                    <td><img src="/dist/img/kop1.png" class="img-responsive center-block"></td>
                                                     @else
-                                                    <td><img src="/dist/img/umkm.png" class="img-responsive center-block" style="height: 30px; width: auto;"></td>
+                                                    <td><img src="/dist/img/ukm1.png" class="img-responsive center-block"></td>
                                                     @endif
                                                     <td>{{ $d->nama}}</td>
                                                     <td style="text-align:center;">{{ date('d-m-Y', strtotime($d->tgl_mulai)) }} - {{ date('d-m-Y', strtotime($d->tgl_akhir)) }}</td>
@@ -102,9 +102,9 @@
 												<tr>
 													<td style="text-align:center;">{{ $loop->iteration }}</td>
                                                     @if ($d->id_seksi == 'S-01')
-                                                    <td><img src="/dist/img/koperasi.png" class="img-responsive center-block" style="height: 30px; width: auto;"></td>
+                                                    <td><img src="/dist/img/kop1.png"></td>
                                                     @else
-                                                    <td><img src="/dist/img/umkm.png" class="img-responsive center-block" style="height: 30px; width: auto;"></td>
+                                                    <td><img src="/dist/img/ukm1.png"></td>
                                                     @endif
                                                     <td>{{ $d->nama}}</td>
                                                     <td style="text-align:center;">{{ date('d-m-Y', strtotime($d->tgl_mulai)) }} - {{ date('d-m-Y', strtotime($d->tgl_akhir)) }}</td>

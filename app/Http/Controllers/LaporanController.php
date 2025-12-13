@@ -10,6 +10,9 @@ use Illuminate\Support\Facades\Redis;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\App;
+use Barryvdh\DomPDF\Facade\Pdf;
+
 
 class LaporanController extends Controller
 {
@@ -45,23 +48,35 @@ class LaporanController extends Controller
         return view('user.laporan.view', compact('diklat','seksi', 'tahun'));
     }
 
-    public function cetak(){
+    public function Ucetak(Request $request){
 
+        $id_tahun   = Auth::guard('operator')->user()->id_tahun;
+        $id_seksi = $request->seksi;
+        $id_seksi = Crypt::decrypt($id_seksi);
 
+        if($id_seksi == 0 ){
 
         $diklat = DB::table('tb_diklat')
         ->leftJoin('tb_seksi', 'tb_diklat.id_seksi', '=', 'tb_seksi.id_seksi')
-        ->select('tb_diklat.*', 'tb_seksi.seksi')
+        ->leftJoin('tb_tahun', 'tb_diklat.id_tahun', '=', 'tb_tahun.id_tahun')
+        ->select('tb_diklat.*', 'tb_seksi.seksi', 'tb_tahun.tahun')
         ->where('id_tahun', $id_tahun)
         ->get();
-
-        $seksi = DB::table('tb_seksi')
+        }else{
+        $diklat = DB::table('tb_diklat')
+        ->leftJoin('tb_seksi', 'tb_diklat.id_seksi', '=', 'tb_seksi.id_seksi')
+        ->leftJoin('tb_tahun', 'tb_diklat.id_tahun', '=', 'tb_tahun.id_tahun')
+        ->select('tb_diklat.*', 'tb_seksi.seksi', 'tb_tahun.tahun')
+        ->where('tb_diklat.id_tahun', $id_tahun)
+        ->where('tb_diklat.id_seksi', $id_seksi)
         ->get();
+        }
 
-        $tahun = DB::table('tb_tahun')
-        ->get();
+        $pdf = App::make('dompdf.wrapper');
+        $pdf->setPaper('A4', 'potrait', 'auto');
+        $pdf->loadView('user.laporan.cetak', compact('diklat'));
 
-        return view('user.laporan.view', compact('diklat','seksi', 'tahun'));
+        return $pdf->download('Laporan_Diklat_BalatkopUK.pdf');
     }
 
 
