@@ -21,7 +21,7 @@
 										<div class="form-group">
 											<label class="control-label mb-10 text-left">Seksi :</label>
 											<select class="form-control" name="seksi">
-                                               <option value="">- Pilih Seksi -</option>
+                                               <option value="">Semua</option>
                                                 @foreach ($seksi as $d)
                                             		<option value="{{ Crypt::encrypt($d->id_seksi) }}">{{$d->seksi }}</option>
                                         		@endforeach

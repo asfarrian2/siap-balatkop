@@ -60,11 +60,12 @@
         <tr>
             <td style="text-align: center;" colspan="10">
                 <span id="title">
-                      LAPORAN JADWAL DIKLAT<br> BALAI PELATIHAN KOPERASI & USAHA KECIL PROV. KALSEL <br> TAHUN ANGGARAN {{ Auth::guard('operator')->user()->id_tahun }}
+                      LAPORAN JADWAL DIKLAT<br> BALAI PELATIHAN KOPERASI & USAHA KECIL PROV. KALSEL<br> TAHUN ANGGARAN {{ $tahun->tahun }}
                 </span>
             </td>
         </tr>
-    </table>
+</table>
+<br>
 
     @php
         $totalTarget = 0;
@@ -83,7 +84,16 @@
             <tr>
                 <td style="color: black; text-align:center;">{{ $loop->iteration }}</td>
                 <td style="color: black;">{{ $d->nama }}</td>
-                <td style="color: black;">{{ date('d-m-Y', strtotime($d->tgl_mulai)) }} - {{ date('d-m-Y', strtotime($d->tgl_akhir)) }}</td>
+                <td style="color: black; text-align: center;">{{ date('d-m-Y', strtotime($d->tgl_mulai)) }} - {{ date('d-m-Y', strtotime($d->tgl_akhir)) }}</td>
+                @if ($d->status == 3)
+				<td style="text-align:center;"><span>Selesai</span></td>
+                @elseif($d->status == 2)
+				<td style="text-align:center;"><span>Sedang Berlangsung</span></td>
+                @elseif($d->status == 1)
+				<td style="text-align:center;"><span>Batal</span></td>
+                @else
+                <td style="text-align:center;"><span>Terjadwal</span></td>
+                @endif
             @endforeach
         </tbody>
     </table>
@@ -125,15 +135,15 @@
                 <td style="text-align: center;" colspan="3"></td>
 
                 <td style="text-align: center;"><b>
-                KEPALA BADAN PENDAPATAN DAERAH<br>PROVINSI KALIMANTAN SELATAN
+                KEPALA BALAI PELATIHAN KOPERASI<br> DAN USAHA KECIL PROVINSI KALIMANTAN SELATAN
             </b></td>
 
             </tr>
             <tr>
                 <td style="text-align: center; vertical-align:bottom" colspan="3" height="100px"></td>
                 <td style="text-align: center; vertical-align:bottom" colspan="3">
-                <b><u>H. SUBHAN NOR YAUMIL, SE, M.Si</b></u><br>
-                <span>NIP. 19710421 199803 1 009<span>
+                <b><u>YULIANSYAH, S. Sos, M.M.</b></u><br>
+                <span>NIP. 19741015 201001 1 001<span>
                 </td>
             </tr>
         </table>

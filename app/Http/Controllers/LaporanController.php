@@ -50,9 +50,12 @@ class LaporanController extends Controller
 
     public function Ucetak(Request $request){
 
-        $id_tahun   = Auth::guard('operator')->user()->id_tahun;
+        $id_tahun = Auth::guard('operator')->user()->id_tahun;
         $id_seksi = $request->seksi;
-        $id_seksi = Crypt::decrypt($id_seksi);
+
+        $tahun  = DB::table('tb_tahun')
+                ->where('id_tahun', $id_tahun)
+                ->first();
 
         if($id_seksi == 0 ){
 
@@ -60,9 +63,17 @@ class LaporanController extends Controller
         ->leftJoin('tb_seksi', 'tb_diklat.id_seksi', '=', 'tb_seksi.id_seksi')
         ->leftJoin('tb_tahun', 'tb_diklat.id_tahun', '=', 'tb_tahun.id_tahun')
         ->select('tb_diklat.*', 'tb_seksi.seksi', 'tb_tahun.tahun')
-        ->where('id_tahun', $id_tahun)
+        ->where('tb_diklat.id_tahun', $id_tahun)
         ->get();
+
+        $pdf = App::make('dompdf.wrapper');
+        $pdf->setPaper('A4', 'potrait', 'auto');
+        $pdf->loadView('user.laporan.cetak', compact('diklat', 'tahun'));
+
+        return $pdf->download('Laporan_Diklat_BalatkopUK.pdf');
+
         }else{
+        $id_seksi = Crypt::decrypt($id_seksi);
         $diklat = DB::table('tb_diklat')
         ->leftJoin('tb_seksi', 'tb_diklat.id_seksi', '=', 'tb_seksi.id_seksi')
         ->leftJoin('tb_tahun', 'tb_diklat.id_tahun', '=', 'tb_tahun.id_tahun')
@@ -70,13 +81,17 @@ class LaporanController extends Controller
         ->where('tb_diklat.id_tahun', $id_tahun)
         ->where('tb_diklat.id_seksi', $id_seksi)
         ->get();
-        }
+
+        $seksi  = DB::table('tb_seksi')
+        ->where('id_seksi', $id_seksi)
+        ->first();
 
         $pdf = App::make('dompdf.wrapper');
         $pdf->setPaper('A4', 'potrait', 'auto');
-        $pdf->loadView('user.laporan.cetak', compact('diklat'));
+        $pdf->loadView('user.laporan.cetaks', compact('diklat', 'tahun', 'seksi'));
 
         return $pdf->download('Laporan_Diklat_BalatkopUK.pdf');
+        }
     }
 
 
